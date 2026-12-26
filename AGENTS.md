@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the read-only newspaper prototype's sample content and filter logic in a shared client-safe module, so search and category views use the same rules.
+- Use shared newspaper presentation components with TanStack file routes for each content page, preserving direct links and URL-based filters.
