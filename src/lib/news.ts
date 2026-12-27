@@ -1,7 +1,7 @@
-import campus from '@/assets/campus.asset.json';
-import research from '@/assets/research.asset.json';
-import students from '@/assets/students.asset.json';
-export const images = { campus: campus.url, research: research.url, students: students.url };
+import campus from '@/assets/campus.jpg';
+import research from '@/assets/research.jpg';
+import students from '@/assets/students.jpg';
+export const images = { campus, research, students };
 export const categories = [
   {name:'University News',slug:'university-news',topics:['General news','University developments','Achievements']},
   {name:'Education',slug:'education',topics:['Academic updates','Examinations','Programs']},

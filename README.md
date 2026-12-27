@@ -101,16 +101,6 @@ requirements, organization methods, navigation, search, and maintenance.
 13. Select at least five users or representative testers to evaluate your prototype.
 14. Prepare at least five practical tasks that users must complete using your proposed system. yhen lakilat
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b5e38340-8105-4339-9794-7309adcb5984).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
 ## Development
 
 Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
