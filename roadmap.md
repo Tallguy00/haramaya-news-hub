@@ -1,5 +1,5 @@
 # Current tasks
-- [ ] Design newspaper homepage and shared navigation.
-- [ ] Add categories, article details, and all five search filters.
-- [ ] Add About, Contact, and IA presentation material.
-- [ ] Verify search, navigation, mobile layout, and tests.
+- [x] Add persistent evaluation storage and administrator-only access rules.
+- [x] Add evaluation form and five representative participant groups.
+- [ ] Finish administrator sign-in and results dashboard.
+- [ ] Verify submissions, access restrictions, statistics, and mobile layout.

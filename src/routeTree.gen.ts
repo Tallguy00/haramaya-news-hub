@@ -10,10 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EvaluationRouteImport } from './routes/evaluation'
 import { Route as ProjectRouteImport } from './routes/project'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as AuthenticatedEvaluationAdminRouteImport } from './routes/_authenticated/evaluation-admin'
 import { Route as CategoryCategoryRouteImport } from './routes/category.$category'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 
@@ -22,14 +26,28 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvaluationRoute = EvaluationRouteImport.update({
+  id: '/evaluation',
+  path: '/evaluation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectRoute = ProjectRouteImport.update({
@@ -42,6 +60,12 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedEvaluationAdminRoute =
+  AuthenticatedEvaluationAdminRouteImport.update({
+    id: '/evaluation-admin',
+    path: '/evaluation-admin',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const CategoryCategoryRoute = CategoryCategoryRouteImport.update({
   id: '/category/$category',
   path: '/category/$category',
@@ -56,28 +80,38 @@ const NewsSlugRoute = NewsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/evaluation': typeof EvaluationRoute
   '/project': typeof ProjectRoute
   '/search': typeof SearchRoute
+  '/evaluation-admin': typeof AuthenticatedEvaluationAdminRoute
   '/category/$category': typeof CategoryCategoryRoute
   '/news/$slug': typeof NewsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/evaluation': typeof EvaluationRoute
   '/project': typeof ProjectRoute
   '/search': typeof SearchRoute
+  '/evaluation-admin': typeof AuthenticatedEvaluationAdminRoute
   '/category/$category': typeof CategoryCategoryRoute
   '/news/$slug': typeof NewsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/evaluation': typeof EvaluationRoute
   '/project': typeof ProjectRoute
   '/search': typeof SearchRoute
+  '/_authenticated/evaluation-admin': typeof AuthenticatedEvaluationAdminRoute
   '/category/$category': typeof CategoryCategoryRoute
   '/news/$slug': typeof NewsSlugRoute
 }
@@ -86,35 +120,48 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/auth'
     | '/contact'
+    | '/evaluation'
     | '/project'
     | '/search'
+    | '/evaluation-admin'
     | '/category/$category'
     | '/news/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/auth'
     | '/contact'
+    | '/evaluation'
     | '/project'
     | '/search'
+    | '/evaluation-admin'
     | '/category/$category'
     | '/news/$slug'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
+    | '/auth'
     | '/contact'
+    | '/evaluation'
     | '/project'
     | '/search'
+    | '/_authenticated/evaluation-admin'
     | '/category/$category'
     | '/news/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
+  EvaluationRoute: typeof EvaluationRoute
   ProjectRoute: typeof ProjectRoute
   SearchRoute: typeof SearchRoute
   CategoryCategoryRoute: typeof CategoryCategoryRoute
@@ -130,6 +177,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -137,11 +191,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evaluation': {
+      id: '/evaluation'
+      path: '/evaluation'
+      fullPath: '/evaluation'
+      preLoaderRoute: typeof EvaluationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/project': {
@@ -157,6 +225,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/evaluation-admin': {
+      id: '/_authenticated/evaluation-admin'
+      path: '/evaluation-admin'
+      fullPath: '/evaluation-admin'
+      preLoaderRoute: typeof AuthenticatedEvaluationAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/category/$category': {
       id: '/category/$category'
@@ -175,10 +250,24 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedEvaluationAdminRoute: typeof AuthenticatedEvaluationAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedEvaluationAdminRoute: AuthenticatedEvaluationAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
+  EvaluationRoute: EvaluationRoute,
   ProjectRoute: ProjectRoute,
   SearchRoute: SearchRoute,
   CategoryCategoryRoute: CategoryCategoryRoute,

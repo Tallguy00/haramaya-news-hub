@@ -32,3 +32,4 @@ use the editor.
 ## Project architecture
 - Keep the read-only newspaper prototype's sample content and filter logic in a shared client-safe module, so search and category views use the same rules.
 - Use shared newspaper presentation components with TanStack file routes for each content page, preserving direct links and URL-based filters.
+- Store prototype evaluations in Lovable Cloud with validated public insert-only access and role-protected reads; calculate dashboard aggregates in SQL over all rows to avoid truncated statistics.

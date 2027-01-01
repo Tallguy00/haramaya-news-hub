@@ -1,0 +1,4 @@
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {pageHead} from '@/lib/news';
+export const Route=createFileRoute('/auth')({head:()=>pageHead('Administrator sign-in','Secure access to the prototype evaluation dashboard.'),component:Auth});
+function Auth(){return <div className="wrap page"><section className="evaluation-panel evaluation-auth"><span className="eyebrow">PROJECT TEAM ONLY</span><h1>Administrator sign-in</h1><p>Administrator sign-in is awaiting the project owner’s choice of email and password or Google.</p><p>Tester feedback remains securely stored and private. Administrator permissions must be assigned separately; creating an account will not grant access.</p><Link to="/evaluation" className="primary-button">Back to Prototype Evaluation</Link></section></div>}
